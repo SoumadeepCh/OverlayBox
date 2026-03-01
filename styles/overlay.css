@@ -1,0 +1,311 @@
+/* OverlayBox — Shadow DOM Styles
+   All selectors are scoped inside the shadow root, so they cannot
+   bleed into or be overridden by the host page's CSS.                 */
+
+/* ---------- CSS Variables ---------- */
+:host {
+  --ob-bg: rgba(15, 17, 25, 0.92);
+  --ob-border: rgba(255, 255, 255, 0.10);
+  --ob-header-bg: rgba(30, 34, 50, 0.98);
+  --ob-accent: #6c63ff;
+  --ob-accent-hover: #8b85ff;
+  --ob-green: #22c55e;
+  --ob-green-hover: #16a34a;
+  --ob-red: #ef4444;
+  --ob-red-hover: #b91c1c;
+  --ob-text: #e2e8f0;
+  --ob-text-dim: #94a3b8;
+  --ob-font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ob-mono: 'Consolas', 'Cascadia Code', 'Fira Mono', monospace;
+  --ob-radius: 14px;
+  --ob-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255,255,255,0.06);
+  --ob-transition: 0.18s ease;
+}
+
+/* ---------- Panel Container ---------- */
+#ob-panel {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 2147483647;
+  width: 340px;
+  min-width: 260px;
+  max-width: 600px;
+  min-height: 48px;
+  max-height: 80vh;
+  background: var(--ob-bg);
+  border: 1px solid var(--ob-border);
+  border-radius: var(--ob-radius);
+  box-shadow: var(--ob-shadow);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--ob-font);
+  color: var(--ob-text);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  resize: both;
+  overflow: hidden;
+  transition: height var(--ob-transition), box-shadow var(--ob-transition);
+  user-select: none;
+}
+
+#ob-panel.ob-collapsed {
+  resize: none;
+  min-height: unset;
+  height: auto !important;
+}
+
+#ob-panel:focus-within {
+  box-shadow: var(--ob-shadow), 0 0 0 2px var(--ob-accent);
+}
+
+/* ---------- Header ---------- */
+#ob-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--ob-header-bg);
+  border-bottom: 1px solid var(--ob-border);
+  border-radius: var(--ob-radius) var(--ob-radius) 0 0;
+  cursor: grab;
+  flex-shrink: 0;
+}
+
+#ob-panel.ob-collapsed #ob-header {
+  border-radius: var(--ob-radius);
+  border-bottom: none;
+}
+
+#ob-header:active {
+  cursor: grabbing;
+}
+
+#ob-panel.ob-locked #ob-header {
+  cursor: default;
+}
+
+/* Accent dot */
+#ob-header::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ob-accent);
+  flex-shrink: 0;
+  box-shadow: 0 0 6px var(--ob-accent);
+}
+
+#ob-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ob-text);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Icon Buttons ---------- */
+.ob-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ob-text-dim);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background var(--ob-transition), color var(--ob-transition);
+  flex-shrink: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+.ob-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--ob-text);
+}
+
+#ob-btn-close:hover {
+  background: rgba(239, 68, 68, 0.20);
+  color: var(--ob-red);
+}
+
+/* ---------- Body ---------- */
+#ob-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  padding: 12px;
+  gap: 10px;
+}
+
+/* ---------- Textarea ---------- */
+#ob-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 68px;
+  max-height: 200px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--ob-border);
+  border-radius: 8px;
+  color: var(--ob-text);
+  font-family: var(--ob-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  padding: 9px 11px;
+  resize: vertical;
+  outline: none;
+  transition: border-color var(--ob-transition);
+  caret-color: var(--ob-accent);
+  user-select: text;
+}
+
+#ob-input::placeholder {
+  color: var(--ob-text-dim);
+  font-style: italic;
+}
+
+#ob-input:focus {
+  border-color: var(--ob-accent);
+  background: rgba(108, 99, 255, 0.06);
+}
+
+/* ---------- Button Row ---------- */
+#ob-btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ob-action-btn {
+  flex: 1;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--ob-transition), transform 0.1s ease;
+  letter-spacing: 0.03em;
+}
+
+.ob-action-btn:active {
+  transform: scale(0.97);
+}
+
+#ob-btn-run {
+  background: var(--ob-green);
+  color: #fff;
+}
+
+#ob-btn-run:hover {
+  background: var(--ob-green-hover);
+}
+
+#ob-btn-reset {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--ob-red);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+#ob-btn-reset:hover {
+  background: var(--ob-red);
+  color: #fff;
+}
+
+/* ---------- Status Bar ---------- */
+#ob-status {
+  font-size: 11px;
+  color: var(--ob-text-dim);
+  min-height: 16px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: color var(--ob-transition);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#ob-status.ob-status-ok {
+  color: var(--ob-green);
+}
+
+#ob-status.ob-status-err {
+  color: var(--ob-red);
+}
+
+/* ---------- History ---------- */
+#ob-history-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ob-text-dim);
+  flex-shrink: 0;
+}
+
+#ob-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 40px;
+  max-height: 180px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.12) transparent;
+}
+
+#ob-history::-webkit-scrollbar {
+  width: 4px;
+}
+
+#ob-history::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+#ob-history li {
+  font-family: var(--ob-mono);
+  font-size: 11.5px;
+  color: var(--ob-text-dim);
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 2px solid var(--ob-accent);
+  padding: 4px 8px;
+  border-radius: 0 5px 5px 0;
+  word-break: break-all;
+  line-height: 1.4;
+  transition: background var(--ob-transition);
+}
+
+#ob-history li:hover {
+  background: rgba(108, 99, 255, 0.10);
+  color: var(--ob-text);
+}
+
+#ob-history li.ob-hist-empty {
+  border-left-color: transparent;
+  font-style: italic;
+  background: transparent;
+}
+
+/* ---------- Scrollbar for panel itself ---------- */
+#ob-panel {
+  scrollbar-width: thin;
+}
+
+/* ---------- Drag ghost prevention ---------- */
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
